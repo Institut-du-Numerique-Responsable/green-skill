@@ -5,15 +5,17 @@ ref: rule
 order: 11
 section: contributors
 nav: "Write a rule"
-title: "Write an eco-design rule for an AI coding assistant"
-description: "Choose the file, write an instruction you can check, cite the criterion, generate the versions and measure the effect on 18 known gaps."
+title: "Write an eco-design rule for AI coding assistants"
+description: "How to word an eco-design instruction that an AI assistant will actually follow, tie it to a criterion and measure its effect before you propose it."
 ---
 
-A Green Skill rule is a Markdown file in `.continue/rules/`. It gives the assistant instructions you can check, linked to a source criterion. A script then converts it for the other tools.
+A Green Skill rule is a Markdown file in `.continue/rules/`. It gives the assistant instructions that someone can verify, each tied to a criterion from a framework. To add one, you edit that file, let a script produce the versions for the other assistants, and then measure what changed.
 
-## 1. Choose the file
+## Pick the right file
 
-| Your instruction applies to | File |
+Most instructions belong in a rule that already exists:
+
+| Your instruction is about | File |
 | --------------------------- | ---- |
 | One language | `.continue/rules/ecoconception-<language>.md` |
 | Any web interface | `.continue/rules/ecoconception-frontend.md` |
@@ -21,11 +23,11 @@ A Green Skill rule is a Markdown file in `.continue/rules/`. It gives the assist
 | All projects | `.continue/rules/numerique-responsable.md` |
 | The review of a diff | `.continue/agents/eco-check.md` |
 
-For a new file, also add its name to the `ORDRE` list in `scripts/generer-versions.py`. The repository check refuses a forgotten rule.
+If you create a file, add its name to the `ORDRE` list in `scripts/generer-versions.py`. Otherwise the rule would never reach the other assistants, and the repository check will remind you.
 
-## 2. Write the instruction
+## Write the instruction
 
-The start of the SQL rule shows the expected form:
+Here is how the SQL rule begins:
 
 ```markdown
 ---
@@ -37,32 +39,32 @@ globs: "**/*.{sql,pks,pkb,prc,fnc,trg}"
 - Jamais de `SELECT *` : liste explicitement les colonnes nécessaires au besoin.
 ```
 
-- Write in French, in the imperative.
-- Describe a behaviour someone can check: "paginate any query on an unbounded volume" rather than "optimise queries".
-- Name the defect of the language or give a threshold.
-- Cite an identifier that exists in `referentiels/`.
-- Cut what does not change the assistant's answer: each line uses context.
+The header names the rule and says which files it applies to. The instruction itself (here, "never use `SELECT *`, list the columns you need") is written in French, in the imperative.
 
-## 3. Generate the other versions
+A model follows a precise request better than a general principle. "Paginate any query on an unbounded volume" tells it what to do and lets a reviewer see that it was done. "Optimise queries" does neither. Where you can, name the defect as it appears in the language, or set a threshold.
+
+Cite the identifier of the criterion too, choosing one that exists in `referentiels/`. Finally, reread your text and ask whether each line really changes the assistant's answer. The ones that don't take up context on every request, for every user.
+
+## Generate the other versions
 
 ```bash
 python3 scripts/generer-versions.py
 ```
 
-The script rewrites the folders in `versions/`. Do not edit the rules there by hand.
+The script rewrites the folders in `versions/`. A rule corrected there by hand would be lost the next time someone runs it.
 
-## 4. Measure the effect
+## Measure the effect
 
-The `test-eco` branch holds faulty files for each language. Add a case for your instruction there. Then compare the score before and after, following [Check the installation](check-the-installation.md#2-test-the-assistant) in an isolated folder.
+The `test-eco` branch holds faulty files in several languages. Add a case there that matches your instruction. To see whether your change helps or hurts overall, run the 18-gap test before and after in an isolated folder, as described in [Check the installation](check-the-installation.md#test-the-assistant).
 
-## 5. Add a pattern to the pre-filter
+## Add a pattern to the pre-filter
 
-If `grep` can spot the defect, add a line to the table in `scripts/eco-audit.sh`. Write the pattern in POSIX ERE, with no `\b` and no lookahead. Add a faulty case and a correct case to `verification/eco-audit-cases.json`.
+Some defects can be spotted from the text alone, `SELECT *` being the obvious one. Those are better left to the pre-filter, which finds them every time without calling a model. Add a line to the table in `scripts/eco-audit.sh`, with a pattern in POSIX ERE: no `\b` and no lookahead, since some versions of `grep` don't support them. Then add two cases to `verification/eco-audit-cases.json`, a faulty one that the pattern must catch and a correct one that it must leave alone.
 
-## 6. Check
+## Check everything
 
 ```bash
 bash scripts/verifier-depot.sh
 ```
 
-Then open your [pull request](contributing.md#open-the-pull-request). The [skill development guide](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/docs/developper-un-skill.md) (in French) details the agent format and the known pitfalls.
+Once it all passes, open your [pull request](contributing.md#open-the-pull-request). For the agent format and the pitfalls we have already run into, see the [skill development guide](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/docs/developper-un-skill.md) (in French).

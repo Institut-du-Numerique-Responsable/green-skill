@@ -5,24 +5,25 @@ ref: contribute
 order: 10
 section: contributors
 nav: "Contribuer"
-title: "Contribuer à Green Skill : règles, tests et pull requests"
-description: "Signaler un faux positif, proposer une règle d'écoconception ou corriger le guide de Green Skill : préparation, contrôles et pull request."
+title: "Contribuer à Green Skill, du faux positif à la règle"
+description: "Comment signaler un faux positif, proposer une règle d'écoconception ou corriger le guide de Green Skill, et ce qu'il faut vérifier avant la pull request."
 ---
 
-Vous pouvez aider Green Skill en signalant un faux positif, en proposant une règle ou en corrigeant ce guide. Un changement de règle profite à tous les assistants pris en charge.
+Vous pouvez contribuer à Green Skill en signalant une erreur de détection, en proposant une règle, en testant un assistant ou en corrigeant ce guide. Les règles partent d'une source unique : une amélioration apportée une fois profite aux utilisateurs des 11 assistants.
 
-## Choisir une contribution
+## Par où entrer
 
-| Vous avez | Faites |
-| --------- | ------ |
-| Un constat faux | [Ouvrez une issue](https://github.com/Institut-du-Numerique-Responsable/green-skill/issues/new/choose) avec un exemple minimal |
-| Une règle manquante | Ouvrez une issue, puis lisez [Écrire une règle](ecrire-une-regle.md) |
-| Testé un assistant | Donnez sa version, le modèle et votre score sur 18 |
-| Une erreur dans ce guide | Corrigez la page dans `docs/guide/` et ouvrez une PR |
+**Une règle s'est déclenchée à tort**, ou a raté un cas évident ? [Ouvrez une issue](https://github.com/Institut-du-Numerique-Responsable/green-skill/issues/new/choose) avec le plus petit morceau de code qui reproduit le problème. Indiquez l'outil et le modèle utilisés, ils changent souvent le diagnostic.
+
+**Il manque une règle ?** Passez aussi par une issue, avec un exemple de code concret. Nous pourrons discuter du besoin avant que vous n'y consacriez du temps. [Écrire une règle](ecrire-une-regle.md) décrit la suite.
+
+**Vous avez testé un assistant ?** Votre retour nous intéresse, même sans proposition de changement. Donnez sa version, le modèle et le [score obtenu sur 18](verifier-l-installation.md#interpréter-le-score).
+
+**Une page de ce guide se trompe ?** Corrigez-la dans `docs/guide/` et ouvrez directement une pull request.
 
 ## Préparer votre poste
 
-Il vous faut Git, Bash et Python 3. Forkez le dépôt, puis :
+Vous aurez besoin de Git, Bash et Python 3. Forkez le dépôt sur GitHub, puis :
 
 ```bash
 git clone https://github.com/VOTRE-COMPTE/green-skill.git
@@ -31,7 +32,7 @@ bash scripts/installer-hooks.sh
 git switch -c regle/mon-sujet
 ```
 
-Les hooks auditent vos commits et refusent un push direct sur `main`.
+Les hooks auditent vos commits et refusent un push direct sur `main`. Ils vous donnent le même retour que la CI, sans attendre.
 
 ## Lancer les contrôles
 
@@ -39,26 +40,27 @@ Les hooks auditent vos commits et refusent un push direct sur `main`.
 bash scripts/verifier-depot.sh
 ```
 
-La commande doit finir par `Tous les contrôles passent.` La CI la relance sur chaque PR.
+Cette commande rejoue en local ce que la CI vérifiera sur votre pull request. Tout va bien quand elle se termine par `Tous les contrôles passent.`
 
 ## Ouvrir la pull request
 
-1. Traitez un seul sujet.
-2. Citez le critère source de chaque consigne.
-3. Si vous changez une règle ou un agent, donnez le score avant et après.
-4. Attendez la CI et l'approbation d'un mainteneur.
+Limitez-vous à un sujet par pull request, la relecture sera plus rapide. Pour chaque consigne ajoutée, citez le critère dont elle découle. Si vous modifiez une règle ou un agent, donnez le score avant et après : une reformulation qui paraît meilleure peut dégrader la détection sans que personne ne le remarque.
+
+La fusion a lieu une fois la CI passée et la proposition relue par un mainteneur.
 
 ## Modifier ou traduire ce guide
 
-Les pages vivent dans `docs/guide/fr/` et `docs/guide/en/`. Le site les publie après la fusion, et un mainteneur les recopie dans le wiki GitHub :
+Les pages se trouvent dans `docs/guide/fr/` et `docs/guide/en/`. Une page et sa traduction portent le même `ref` dans leur en-tête. Si vous en ajoutez une, écrivez-la dans les deux langues et complétez `docs/sitemap.xml`.
+
+Le site publie les changements après la fusion. Un mainteneur les recopie ensuite dans le wiki GitHub :
 
 ```bash
 python3 scripts/publish-wiki.py          # contrôle les pages et liste les fichiers
 python3 scripts/publish-wiki.py --push   # remplace le contenu du wiki
 ```
 
-Les deux versions d'une page portent le même `ref` dans leur en-tête. Après l'ajout d'une page, complétez `docs/sitemap.xml`. N'éditez pas le wiki en ligne : la copie suivante écrase ces changements.
+Ne modifiez pas le wiki en ligne, car la copie suivante effacerait votre travail.
 
-## Licence
+## Licence de votre contribution
 
-Votre contribution suit la licence du dépôt, [CC BY-SA 4.0](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/LICENSE.md).
+Elle suit celle du dépôt, [CC BY-SA 4.0](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/LICENSE.md).

@@ -5,13 +5,15 @@ ref: install
 order: 3
 section: users
 nav: "Installer par assistant"
-title: "Règles d'écoconception pour Cursor, Copilot, Claude, Gemini…"
-description: "Commandes d'installation de Green Skill pour Continue, Claude Code, Cursor, Copilot, Gemini CLI, OpenCode, Vibe, Codex, Kimi, Kilo et ChatGPT."
+title: "Installer Green Skill dans Cursor, Copilot, Claude Code…"
+description: "La commande pour installer les règles Green Skill dans Continue, Claude Code, Cursor, Copilot, Gemini CLI, Vibe, Codex ou ChatGPT, et les pièges à éviter."
 ---
 
-Chaque assistant lit les règles à un endroit précis. Copiez les fichiers de votre outil à la racine de votre projet, après avoir défini `$REGLES` et `$PROJET` ([Bien démarrer](bien-demarrer.md#1-récupérer-les-règles)).
+Chaque assistant IA cherche ses consignes dans un fichier ou un dossier qui lui est propre. Green Skill fournit donc une version pour chacun, à copier à la racine de votre projet. Une seule commande suffit dans la plupart des cas, à condition de ne pas écraser un fichier que votre équipe utilise déjà.
 
-## Commandes de copie
+Les commandes ci-dessous supposent que vous avez défini `$REGLES` et `$PROJET`, comme indiqué dans [Bien démarrer](bien-demarrer.md#récupérer-les-règles).
+
+## Les commandes de copie
 
 | Assistant | Commande |
 | --------- | -------- |
@@ -26,36 +28,41 @@ Chaque assistant lit les règles à un endroit précis. Copiez les fichiers de v
 | [Kilo Code](https://kilo.ai) | `cp -r "$REGLES/versions/kilo/." "$PROJET/"` |
 | [OpenAI Codex](https://developers.openai.com/codex) | `cp -r "$REGLES/versions/opencode/AGENTS.md" "$REGLES/versions/opencode/.nr" "$PROJET/"` |
 
-Ces commandes remplacent les fichiers du même nom. Avant de les lancer, regardez si votre projet contient déjà un `CLAUDE.md`, un `GEMINI.md` ou un `AGENTS.md`.
+Codex lit le même `AGENTS.md` qu'OpenCode, d'où sa commande un peu différente.
+
+Avant de copier, regardez si votre projet contient déjà un `CLAUDE.md`, un `GEMINI.md` ou un `AGENTS.md`. Un fichier du même nom serait remplacé sans avertissement.
 
 ## Ajouter les règles à un fichier existant
 
-Ajoutez le contenu à la suite de votre fichier, puis copiez les dossiers :
+Si ce fichier existe, ajoutez les règles à la fin plutôt que de le remplacer. Voici comment faire avec `AGENTS.md` et OpenCode :
 
 ```bash
 cat "$REGLES/versions/opencode/AGENTS.md" >> "$PROJET/AGENTS.md"
 cp -r "$REGLES/versions/opencode/.nr" "$REGLES/versions/opencode/.opencode" "$PROJET/"
 ```
 
-Le principe vaut pour `CLAUDE.md` et `GEMINI.md`. Copiez toujours le dossier `.nr/` avec le fichier principal : il contient les règles par langage.
+La démarche est la même pour `CLAUDE.md` et `GEMINI.md`. N'oubliez pas le dossier `.nr/` : le fichier principal ne contient que les règles communes et renvoie vers lui pour celles de chaque langage.
 
-## Réglages propres à un outil
+## Quelques réglages selon l'outil
 
-- **Mistral Vibe** : dans `.vibe/agents/eco-check.toml` et `accessibilite-check.toml`, remplacez `active_model` par un modèle disponible chez vous.
-- **Kimi CLI** : gardez les fichiers `.yaml` et `.md` ensemble dans `.kimi/agents/`.
-- **Kilo Code** : n'ajoutez rien à `kilo.jsonc`. Kilo découvre les skills au démarrage.
-- **Continue en ligne de commande** : déclarez un modèle dans `~/.continue/config.yaml`. Le [guide développeur](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/docs/guide-developpeur.md) donne un exemple avec Ollama.
+**Mistral Vibe** a besoin de savoir quel modèle utiliser pour les revues. Dans `.vibe/agents/eco-check.toml` et `accessibilite-check.toml`, remplacez la valeur de `active_model` par un modèle auquel vous avez accès.
 
-## ChatGPT
+**Kimi CLI** associe un fichier `.yaml` et un fichier `.md` pour chaque agent. Laissez-les ensemble dans `.kimi/agents/`.
 
-ChatGPT ne lit pas votre dépôt. Créez un GPT personnalisé ou un Projet :
+**Kilo Code** découvre les skills tout seul au démarrage, vous n'avez donc rien à ajouter dans `kilo.jsonc`.
 
-1. Collez `versions/chatgpt/instructions-gpt.md` dans les instructions.
+**Continue en ligne de commande** exige un modèle déclaré dans `~/.continue/config.yaml`. Le [guide développeur](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/docs/guide-developpeur.md) donne un exemple avec Ollama, qui fait tourner le modèle sur votre machine.
+
+## Le cas de ChatGPT
+
+ChatGPT ne lit pas votre dépôt. Il faut lui donner les règles à la main, dans un GPT personnalisé ou un Projet :
+
+1. Collez le contenu de `versions/chatgpt/instructions-gpt.md` dans les instructions.
 2. Téléversez les 5 fichiers de `versions/chatgpt/connaissances/`.
-3. Collez ensuite votre code dans la conversation.
+3. Pour chaque demande, collez dans la conversation le code à écrire ou à relire.
 
-## Mettre à jour ou retirer
+## Mettre à jour ou retirer les règles
 
-Pour mettre à jour, lancez `git pull` dans `$REGLES`, puis refaites la copie. Reportez vos réglages, comme `active_model`.
+Pour passer à une version plus récente, lancez `git pull` dans `$REGLES` et refaites la copie. Elle remplace aussi les fichiers que vous avez réglés, comme les `.toml` de Vibe : notez votre `active_model` avant.
 
-Pour retirer Green Skill, supprimez les fichiers copiés. L'installation n'écrit rien hors de votre projet.
+Pour retirer Green Skill, supprimez les fichiers copiés. Rien n'a été écrit ailleurs que dans votre projet. Si vous aviez installé le [hook de commit](recettes.md#bloquer-un-commit), effacez également `.git/hooks/pre-commit`.

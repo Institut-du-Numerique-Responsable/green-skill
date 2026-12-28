@@ -5,13 +5,13 @@ ref: start
 order: 2
 section: users
 nav: "Bien démarrer"
-title: "Installer Green Skill dans votre assistant IA de code"
-description: "Copiez les règles d'écoconception Green Skill dans votre projet, vérifiez leur présence et faites relire un premier changement."
+title: "Installer Green Skill et faire un premier essai"
+description: "Récupérez les règles d'écoconception de Green Skill, copiez-les dans votre projet, puis voyez si votre assistant IA écrit une requête plus sobre."
 ---
 
-Pour installer Green Skill, clonez le dépôt et copiez les fichiers de votre assistant à la racine de votre projet. Vous n'avez aucun service à configurer.
+Installer Green Skill consiste à cloner le dépôt, puis à copier à la racine de votre projet les fichiers prévus pour votre assistant IA. Il n'y a ni compte à créer ni service à configurer. Cette page prend Claude Code comme exemple et se termine par un essai qui montre l'effet des règles.
 
-## 1. Récupérer les règles
+## Récupérer les règles
 
 ```bash
 git clone https://github.com/Institut-du-Numerique-Responsable/green-skill.git
@@ -20,11 +20,11 @@ export REGLES=$PWD
 export PROJET=~/dev/mon-application
 ```
 
-Remplacez `~/dev/mon-application` par le dossier de votre projet. Les autres pages du guide utilisent ces deux variables.
+Remplacez `~/dev/mon-application` par le dossier de votre projet. Les commandes du reste du guide s'appuient sur ces deux variables : si vous ouvrez un nouveau terminal, pensez à les redéfinir.
 
-## 2. Copier les fichiers
+## Copier les fichiers dans votre projet
 
-Voici l'exemple de Claude Code :
+Pour Claude Code, il faut le fichier `CLAUDE.md` et deux dossiers : `.nr` contient les règles détaillées, `.claude` les agents de revue.
 
 ```bash
 cp "$REGLES/versions/claude-code/CLAUDE.md" "$PROJET/"
@@ -32,27 +32,24 @@ cp -r "$REGLES/versions/claude-code/.nr" "$PROJET/"
 cp -r "$REGLES/versions/claude-code/.claude" "$PROJET/"
 ```
 
-Si votre projet a déjà un `CLAUDE.md`, la première commande l'écrase. Suivez alors [Ajouter les règles à un fichier existant](installer-par-assistant.md#ajouter-les-règles-à-un-fichier-existant).
+Attention si votre projet possède déjà un `CLAUDE.md`, car la première commande l'écraserait. Dans ce cas, [ajoutez les règles à la suite du fichier existant](installer-par-assistant.md#ajouter-les-règles-à-un-fichier-existant).
 
-Pour un autre outil, prenez les commandes dans [Installer par assistant](installer-par-assistant.md).
+Les autres outils attendent d'autres fichiers. Leurs commandes sont réunies dans [Installer par assistant](installer-par-assistant.md).
 
-## 3. Vérifier les fichiers
+## Contrôler la copie
+
+Un script vérifie que rien ne manque et que chaque fichier contient bien ce qu'il doit contenir :
 
 ```bash
 bash "$REGLES/scripts/verifier-installation.sh" auto "$PROJET"
 ```
 
-Le script contrôle la présence et le contenu de chaque fichier.
+## Voir la différence
 
-## 4. Faire un essai
-
-Ouvrez votre assistant dans le projet et demandez, sans parler d'écoconception :
+Ouvrez votre assistant dans le projet et posez-lui une demande ordinaire, sans prononcer le mot écoconception :
 
 > Écris une requête SQL qui liste les commandes des clients d'une région.
 
-Avec les règles, la requête nomme ses colonnes et pagine le résultat. Si vous obtenez un `SELECT *`, passez à [Vérifier l'installation](verifier-l-installation.md).
+S'il a lu les règles, sa requête nomme les colonnes dont elle a besoin et pagine le résultat. S'il répond par un `SELECT *`, il ne les a sans doute pas chargées : la page [Vérifier l'installation](verifier-l-installation.md) vous aidera à trouver pourquoi.
 
-## Ensuite
-
-- [Lire un constat](lire-un-constat.md)
-- [Recettes](recettes.md) : revue, hook Git et CI
+Une fois l'assistant en place, vous pouvez lui faire relire vos changements ou ajouter un contrôle à chaque commit. Les [recettes](recettes.md) donnent les commandes, et [Lire un constat](lire-un-constat.md) explique ce qu'elles affichent.
