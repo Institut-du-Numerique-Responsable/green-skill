@@ -5,31 +5,19 @@ ref: how
 order: 5
 section: users
 nav: "How it works"
-title: "How Green Skill makes AI-generated code leaner"
-description: "Rules while the code is written, agents at review time, a pre-filter at commit: what each Green Skill layer sees and what it misses."
+title: "How Green Skill helps AI assistants write leaner code"
+description: "Rules while the code is written, an agent at review time, a script before the commit: how Green Skill's three checks work together, and where they fall short."
 ---
 
-Green Skill acts at three moments: rules guide the assistant while it writes, agents review your changes, and a script searches for known patterns before the commit.
+Green Skill steps in at three points. While the assistant writes, rules guide its choices. When you ask for a review, an agent reads through your changes. Before a commit or in CI, a script looks for known problems in the code without calling an AI model at all.
 
-## Three layers
-
-| Layer | When | Calls a model | Limit |
-| ----- | ---- | ------------- | ----- |
-| Rules | While the code is written | Yes, your assistant | The assistant can forget one |
-| `eco-check` and `accessibilite-check` agents | When you ask for a review | Yes | They can pick the wrong criterion or the wrong fix |
-| `eco-audit.sh` pre-filter | At commit, in CI or on demand | No | It sees only the patterns in its table |
-
-On the 18 gaps of the test corpus, the pre-filter finds 12 and a local model 16. The pre-filter links all of them to the right criterion; the model managed it only once. Use both.
-
-## An example
-
-You ask for the report of a customer's operations. With no instruction, an assistant may write:
+Say you ask for a report on one customer's operations, and the assistant suggests:
 
 ```sql
 SELECT * FROM operations;
 ```
 
-With the rules, it picks the columns, filters and limits:
+This works, but it reads every column of every operation. With the rules loaded, the assistant picks its columns, keeps only the customer in question and caps the number of rows:
 
 ```sql
 SELECT id, client_id, date_operation, montant
@@ -39,19 +27,27 @@ ORDER BY date_operation DESC
 LIMIT 50;
 ```
 
+## Three checks that cover for each other
+
+The **rules** act earliest, when changing course costs nothing. They depend on the model paying attention, though, and it can miss one.
+
+The **agents**, `eco-check` and `accessibilite-check`, review a finished change. They understand context and can notice what is missing, such as pagination. They also sometimes name the wrong criterion or suggest a bad fix.
+
+The **pre-filter**, `eco-audit.sh`, is a plain script. It gives the same answer every time, but it only recognises the patterns listed in its table.
+
+We compared them on a set of 18 known gaps. The pre-filter finds 12 and matches every one to the right criterion. A local model finds 16 but gets only one criterion right. One sees more, the other cites better, so we recommend using both.
+
 ## Which rules the assistant loads
 
-Green Skill holds 15 rules. Your tool determines which ones it reads:
+Green Skill has 15 rules, and loading them all for every request would waste context. How they are selected depends on your tool:
 
-| Assistant | Loading |
-| --------- | ------- |
-| Continue, Cursor, GitHub Copilot | By file type. A `.sql` file loads the SQL rules |
-| Claude Code, Gemini CLI, OpenCode, Mistral Vibe, Kimi CLI, Codex | A common core, then the `.nr/regles/` files that the model opens for the language |
-| Kilo Code | Skills that the model opens from their description |
-| ChatGPT | Short instructions and knowledge files |
+- **Continue, Cursor and GitHub Copilot** go by file type. Opening a `.sql` file loads the SQL rules, and the model has no say in it.
+- **Claude Code, Gemini CLI, OpenCode, Mistral Vibe, Kimi CLI and Codex** read a common core. The model then opens the files it needs for the language in `.nr/regles/`.
+- **Kilo Code** exposes the rules as skills, which the model opens based on their description.
+- **ChatGPT** gets short instructions and looks up the rest in its knowledge files.
 
-In the last three cases, the model decides. [Check the installation](check-the-installation.md) in your tool.
+Outside the first group, then, the model decides whether to open a rule. The only way to be sure is to [test your installation](check-the-installation.md).
 
-## What Green Skill does not measure
+## What Green Skill doesn't measure
 
-Green Skill calculates neither energy nor carbon. Code that follows the rules can still be costly. To prove a gain, measure before and after: number of requests, bytes transferred, CPU time.
+Green Skill calculates neither energy nor carbon, and code that follows every rule can still be expensive if it does work nobody needs. To demonstrate a gain, measure your application before and after the change: number of requests, bytes transferred, CPU time.

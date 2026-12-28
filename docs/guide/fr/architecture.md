@@ -6,12 +6,20 @@ order: 12
 section: contributors
 nav: "Architecture"
 title: "Architecture de Green Skill : une source, 11 assistants"
-description: "Comment Green Skill génère ses règles pour 11 assistants IA depuis une source unique, et ce que la CI vérifie à chaque pull request."
+description: "Où se trouvent les règles de Green Skill, comment un script les convertit pour 11 assistants IA et ce que la CI contrôle à chaque pull request."
 ---
 
-Green Skill part d'une source unique, le dossier `.continue/`. Un script Python la convertit aux formats des autres assistants, et la CI refuse une version générée qui s'écarte de la source.
+Toutes les règles de Green Skill partent du dossier `.continue/`, au format de l'assistant Continue. Un script Python les convertit pour les autres outils et écrit le résultat dans `versions/`. À chaque pull request, la CI refait la conversion et refuse un dossier généré qui ne correspond plus à la source.
 
-## Le dépôt
+Ce choix évite d'entretenir onze copies à la main, qui finiraient par se contredire.
+
+## De la source au projet de l'utilisateur
+
+Quand vous modifiez une règle ou un agent, `generer-versions.py` écrit neuf dossiers dans `versions/`. Continue n'en a pas besoin, puisqu'il lit la source, et Codex réutilise le `AGENTS.md` d'OpenCode : cela fait bien onze assistants. L'utilisateur copie ensuite le dossier de son outil dans son projet.
+
+Certains outils n'acceptent qu'un seul fichier de consignes. Y mettre les 15 règles alourdirait toutes les demandes, même celles qui ne concernent qu'un langage. Leur version contient donc un socle commun et un index, et les règles par langage restent dans `.nr/regles/`, où le modèle ouvre ce qui lui sert.
+
+## Où trouver quoi
 
 | Dossier | Contenu |
 | ------- | ------- |
@@ -23,16 +31,7 @@ Green Skill part d'une source unique, le dossier `.continue/`. Un script Python 
 | `scripts/` | Génération, préfiltre, contrôles, wiki |
 | `docs/` | Le site, dont ce guide |
 
-## De la source aux assistants
-
-1. Vous modifiez `.continue/rules/` ou `.continue/agents/`.
-2. `generer-versions.py` écrit neuf dossiers dans `versions/`.
-3. Codex réutilise le `AGENTS.md` d'OpenCode. Continue lit la source.
-4. L'utilisateur copie le dossier de son outil dans son projet.
-
-Les versions à fichier unique contiennent un socle et un index. Les règles par langage restent dans `.nr/regles/`, pour que le modèle n'ouvre que les fichiers utiles.
-
-## Les scripts
+Les scripts que vous croiserez le plus souvent :
 
 | Script | Rôle |
 | ------ | ---- |
@@ -46,16 +45,18 @@ Les versions à fichier unique contiennent un socle et un index. Les règles par
 
 ## Ce que la CI vérifie
 
-- Les versions générées correspondent à la source.
-- Les identifiants RGESN, GR491 et Opquast cités existent.
-- Les liens relatifs et les pages de ce guide sont valides.
-- Le préfiltre trouve au moins 10 des 18 écarts du corpus.
-- Le numéro de version concorde entre les fichiers.
+Le premier job lance `verifier-depot.sh`, le même script que sur votre poste. Il s'assure que :
 
-Sur une PR, un second job lance le préfiltre sur les fichiers modifiés et commente le résultat, sans bloquer.
+- les versions générées correspondent à la source ;
+- les identifiants RGESN, GR491 et Opquast cités existent ;
+- les liens relatifs et les pages de ce guide sont valides ;
+- le préfiltre trouve toujours au moins 10 des 18 défauts du corpus ;
+- le numéro de version est le même partout.
 
-La CI n'ouvre aucun assistant. Pour savoir si une règle change une réponse, testez-la dans l'outil concerné.
+Sur une pull request, un second job passe le préfiltre sur les fichiers modifiés et publie le résultat en commentaire. Il informe sans bloquer.
+
+La CI n'ouvre aucun assistant. Elle peut garantir qu'une règle est bien distribuée, mais seul un essai dans l'outil concerné dira si elle change les réponses.
 
 ## Le site et le wiki
 
-GitHub Pages construit `docs/` avec Jekyll. Les pages d'accueil sont en HTML ; celles de ce guide sont en Markdown et suivent `docs/_layouts/guide.html`. Le wiki reçoit une copie des mêmes fichiers.
+GitHub Pages construit `docs/` avec Jekyll. Les pages d'accueil sont écrites en HTML, celles de ce guide en Markdown avec la mise en page `docs/_layouts/guide.html`. Le wiki reçoit une copie des mêmes fichiers Markdown, ce qui évite d'avoir deux textes à tenir à jour.

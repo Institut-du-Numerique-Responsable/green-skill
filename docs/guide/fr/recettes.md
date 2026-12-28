@@ -5,13 +5,13 @@ ref: recipes
 order: 7
 section: users
 nav: "Recettes"
-title: "Commandes Green Skill : revue de code, hook Git et CI"
-description: "Commandes à copier pour relire un diff avec un agent IA, auditer des fichiers sans modèle, bloquer un commit et contrôler une pull request."
+title: "Revue de code, hook Git et CI avec Green Skill"
+description: "Les commandes Green Skill pour relire un diff avec un agent IA, auditer des fichiers sans modèle, bloquer un commit et contrôler vos pull requests."
 ---
 
-Ces commandes servent à relire vos changements avec un agent, à chercher des motifs connus sans modèle et à placer ce contrôle dans Git ou en CI.
+Avec Green Skill, vous pouvez faire relire vos changements par un agent IA, ou lancer un script qui cherche des défauts connus sans appeler de modèle. Ce script se branche aussi sur Git et sur votre CI. Cette page réunit les commandes à copier, de la revue ponctuelle au contrôle automatique.
 
-## Relire vos changements
+## Faire relire vos changements par un agent
 
 | Assistant | Commande ou demande |
 | --------- | ------------------- |
@@ -24,11 +24,13 @@ Ces commandes servent à relire vos changements avec un agent, à chercher des m
 | Kilo Code | `@eco-check` |
 | Codex, ChatGPT | « Relis ce diff sous l'angle écoconception » |
 
-Pour l'accessibilité, remplacez `eco-check` par `accessibilite-check`. Partez d'un état committé : `git diff` montrera ce que l'agent a modifié.
+Pour une revue d'accessibilité, remplacez `eco-check` par `accessibilite-check`.
 
-## Auditer sans modèle
+Selon l'outil, l'agent peut modifier des fichiers. Si vous partez d'un état déjà committé, `git diff` vous montrera exactement ce qu'il a touché.
 
-Le préfiltre demande Bash et Python 3.
+## Auditer des fichiers sans modèle
+
+Le préfiltre n'a besoin que de Bash et de Python 3. Donnez-lui les fichiers à examiner :
 
 ```bash
 bash "$REGLES/scripts/eco-audit.sh" src/api.sql src/page.html
@@ -42,11 +44,11 @@ bash "$REGLES/scripts/eco-audit.sh" src/api.sql src/page.html
 | `--avertir` | Affiche les constats sans faire échouer la commande |
 | `--motifs` | Affiche la table des motifs |
 
-La commande sort avec le code 1 si elle trouve un constat `Élevé`, et 2 en cas d'erreur technique.
+La commande renvoie le code 1 quand elle trouve un constat `Élevé`, et le code 2 en cas d'erreur technique. C'est ce qui permet à Git et à la CI de réagir.
 
 ## Bloquer un commit
 
-Le hook cherche le script dans votre projet. Copiez-y les deux fichiers, puis installez-le :
+Le hook appelle le script depuis votre projet. Il faut donc y copier les deux fichiers avant de l'installer :
 
 ```bash
 cd "$PROJET"
@@ -55,11 +57,11 @@ cp "$REGLES/scripts/eco-audit.sh" "$REGLES/scripts/masquer-commentaires.py" scri
 bash scripts/eco-audit.sh --installer-hook
 ```
 
-Si un hook `pre-commit` existe déjà, le script s'arrête sans le modifier. Pour passer outre une fois : `git commit --no-verify`.
+Si vous avez déjà un hook `pre-commit`, le script s'arrête et n'y touche pas. Et si un constat vous bloque à tort un jour de livraison, `git commit --no-verify` permet de passer outre pour cette fois.
 
 ## Contrôler une pull request
 
-Après avoir copié les deux fichiers ci-dessus, ajoutez cette étape à votre CI. Récupérez tout l'historique Git, avec `fetch-depth: 0` sur GitHub Actions.
+La CI utilise les deux mêmes fichiers, que vous aurez donc committés dans `scripts/`. L'étape ci-dessous n'examine que les fichiers modifiés par la pull request, pour ne pas reprocher à quelqu'un des défauts plus anciens. Elle compare deux branches et a besoin de tout l'historique Git : sur GitHub Actions, réglez `fetch-depth: 0`.
 
 ```bash
 fichiers=()
@@ -71,12 +73,10 @@ if [ "${#fichiers[@]}" -gt 0 ]; then
 fi
 ```
 
-Commencez avec `--avertir`. Retirez l'option quand l'équipe fait confiance aux constats.
+L'option `--avertir` affiche les constats sans bloquer personne. Gardez-la le temps que l'équipe se fasse un avis sur leur pertinence, puis retirez-la si vous voulez en faire une condition de fusion.
 
 ## Équiper plusieurs projets
 
-1. Installez Green Skill dans un projet pilote et [vérifiez-le](verifier-l-installation.md).
-2. Proposez la copie par pull request dans chaque dépôt, pour que chaque équipe la relise.
-3. Notez la version copiée, puis refaites la copie à chaque nouvelle [version](https://github.com/Institut-du-Numerique-Responsable/green-skill/releases).
+Commencez par un projet pilote et [vérifiez que l'assistant y lit les règles](verifier-l-installation.md). Proposez ensuite la copie aux autres dépôts par pull request : chaque équipe peut la relire et poser ses questions avant de l'adopter.
 
-Le [guide de déploiement](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/docs/guide-deploiement.md) compare les canaux et les modèles possibles.
+Notez quelque part la version copiée. Les règles évoluent, et il faudra refaire la copie à chaque nouvelle [version](https://github.com/Institut-du-Numerique-Responsable/green-skill/releases). Le [guide de déploiement](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/docs/guide-deploiement.md) compare les différentes façons de diffuser les règles et les modèles à utiliser.
