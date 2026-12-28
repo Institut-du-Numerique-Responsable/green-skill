@@ -15,4 +15,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://institut-du-numerique-responsable.github.io/green-skill/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://institut-du-numerique-responsable.github.io/green-skill/"/>
   </url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/architecture.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/bien-demarrer.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/comment-ca-marche.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/contribuer.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/ecrire-une-regle.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/installer-par-assistant.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/lire-un-constat.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/questions-frequentes.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/recettes.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/referentiels-et-langages.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/verifier-l-installation.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/architecture.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/check-the-installation.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/contributing.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/faq.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/frameworks-and-languages.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/getting-started.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/how-it-works.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/install-by-assistant.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/read-a-finding.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/recipes.html</loc></url>
+  <url><loc>https://institut-du-numerique-responsable.github.io/green-skill/guide/en/write-a-rule.html</loc></url>
 </urlset>

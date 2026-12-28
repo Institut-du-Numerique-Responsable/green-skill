@@ -479,6 +479,7 @@ dans votre home ni dans la configuration de l'outil.
 
 ## Documentation
 
+- 📖 [Guide](https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/) : prise en main, installation par assistant, recettes, questions fréquentes, contribution. Ses pages vivent dans [`docs/guide/`](docs/guide/fr/index.md).
 - 📘 [Guide développeur](docs/guide-developpeur.md) : installer, utiliser au quotidien, lancer une revue, dépanner.
 - 📗 [Guide de déploiement](docs/guide-deploiement.md) : diffuser les règles aux équipes (git, Hub, CI), choix des modèles, licences.
 - 🚀 [Guide de release](docs/guide-release.md) : préparer, vérifier et publier une version.
