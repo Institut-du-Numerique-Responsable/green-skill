@@ -24,6 +24,10 @@ Python, PHP, Ruby, Rust, C, C++.
 
 ## Docs
 
+- [Guide (English)](https://institut-du-numerique-responsable.github.io/green-skill/guide/en/): install by assistant, check the installation, read a finding, recipes, write a rule.
+- [Guide (français)](https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/): the same, in French.
+- [FAQ (English)](https://institut-du-numerique-responsable.github.io/green-skill/guide/en/faq.html): ignored rules, privacy, tokens, RGESN compliance, licence.
+- [Questions fréquentes](https://institut-du-numerique-responsable.github.io/green-skill/guide/fr/questions-frequentes.html): the same, in French.
 - [README (English)](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/README.en.md): full documentation, per-assistant install instructions, verification, troubleshooting.
 - [README (français)](https://github.com/Institut-du-Numerique-Responsable/green-skill/blob/main/README.md): the same, in French.
 - [Project site (English)](https://institut-du-numerique-responsable.github.io/green-skill/en/): overview of the approach.

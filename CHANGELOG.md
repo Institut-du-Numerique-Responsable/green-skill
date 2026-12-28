@@ -1,5 +1,11 @@
 # Journal des versions
 
+## Non publié
+
+- Guide en français et en anglais dans `docs/guide/`, publié sur le site.
+  `scripts/publish-wiki.py` le recopie dans le wiki GitHub, et `verifier-depot.sh` contrôle
+  ses traductions, ses liens et son sitemap.
+
 ## 2026-11-20 : Green Skill
 
 - Renommage de Skill NR en Green Skill et mise à jour des liens.

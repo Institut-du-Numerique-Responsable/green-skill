@@ -449,6 +449,7 @@ your home directory or to the tool's configuration.
 
 ## Documentation
 
+- 📖 [Guide](https://institut-du-numerique-responsable.github.io/green-skill/guide/en/): getting started, install by assistant, recipes, FAQ, contributing. Its pages live in [`docs/guide/`](docs/guide/en/index.md).
 The guides below are in French.
 
 - 📘 [Developer guide](docs/guide-developpeur.md): install, use day to day, run a review, troubleshoot.

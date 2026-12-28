@@ -75,6 +75,12 @@ attrapé sans appeler un modèle doit l'être.
 - Une PR = un sujet (un langage, une thématique, ou une correction).
 - Indiquez dans la PR : critère(s) source(s), et le résultat du test sur `test-eco`.
 
+## Modifier le guide
+
+Les pages vivent dans `docs/guide/fr/` et `docs/guide/en/`, avec le même `ref` dans les
+deux langues. Le site les publie à la fusion. Un mainteneur lance ensuite
+`python3 scripts/publish-wiki.py --push` pour les recopier dans le wiki GitHub.
+
 ## Licence des contributions
 
 En contribuant, vous acceptez que votre contribution soit distribuée sous la licence

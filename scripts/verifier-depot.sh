@@ -96,6 +96,13 @@ while IFS= read -r -d '' f; do
 done < <(git ls-files -z '*.md')
 [ "$CASSES" -eq 0 ] && ok "aucun lien relatif cassé"
 
+titre "Guide"
+if python3 scripts/publish-wiki.py >/dev/null; then
+  ok "docs/guide : traductions, liens, nombre de règles et sitemap"
+else
+  ko "docs/guide : voir les erreurs ci-dessus"
+fi
+
 # --- 6. Syntaxe des scripts ------------------------------------------------------
 titre "Syntaxe des scripts"
 SYN=0
