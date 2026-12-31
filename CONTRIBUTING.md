@@ -4,6 +4,8 @@ Merci de vouloir améliorer ces règles Numérique Responsable. Elles sont écri
 fois au format Continue et déclinées pour dix assistants : une contribution profite
 donc à tous les outils d'un coup.
 
+> **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## Le flux
 
 Tout passe par une branche et une pull request, y compris pour les mainteneurs.
@@ -74,6 +76,16 @@ attrapé sans appeler un modèle doit l'être.
 - Frontmatter obligatoire : `name` + `description` (+ `globs` pour les règles ciblées).
 - Une PR = un sujet (un langage, une thématique, ou une correction).
 - Indiquez dans la PR : critère(s) source(s), et le résultat du test sur `test-eco`.
+
+## Usage de l'IA
+
+Vous avez utilisé un outil d'IA pour préparer une issue, une pull request ou une analyse (audit, rapport, résultat de scan) ? Indiquez dans la description :
+
+- l'outil et le modèle, avec sa version, par exemple « Claude Code, Claude Opus 5.6 » ou « Ollama, qwen3-coder 30B » ;
+- son rôle : recherche, rédaction, code, traduction ou analyse ;
+- ce que vous avez relu ou testé vous-même.
+
+Sans IA, écrivez « aucune ». Vous restez responsable du contenu que vous proposez. Citez l'outil dans la description, sans l'ajouter comme auteur ou coauteur des commits.
 
 ## Modifier le guide
 

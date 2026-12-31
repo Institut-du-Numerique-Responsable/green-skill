@@ -15,3 +15,6 @@ labels: détection
 **Outil et modèle utilisés**
 <!-- Continue + Ollama qwen3-coder, Claude Code, Gemini CLI… Le comportement dépend
      beaucoup du modèle : cette information change le diagnostic. -->
+
+**IA utilisée pour préparer cette issue**
+<!-- Outil et modèle avec sa version. Sans IA, écrivez « aucune ». -->
