@@ -4,6 +4,8 @@ Merci de vouloir améliorer ces règles Numérique Responsable. Elles sont écri
 fois au format Continue et déclinées pour dix assistants : une contribution profite
 donc à tous les outils d'un coup.
 
+> **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## Le flux
 
 Tout passe par une branche et une pull request, y compris pour les mainteneurs.
