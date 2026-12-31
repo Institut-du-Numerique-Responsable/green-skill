@@ -16,3 +16,6 @@ labels: règle
 **Détectable par grep ?**
 <!-- Si oui, il a sa place dans scripts/eco-audit.sh : ce qui peut être attrapé sans
      appeler un modèle doit l'être. -->
+
+**IA utilisée pour préparer cette issue**
+<!-- Outil et modèle avec sa version. Sans IA, écrivez « aucune ». -->

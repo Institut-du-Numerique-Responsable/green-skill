@@ -75,6 +75,16 @@ attrapé sans appeler un modèle doit l'être.
 - Une PR = un sujet (un langage, une thématique, ou une correction).
 - Indiquez dans la PR : critère(s) source(s), et le résultat du test sur `test-eco`.
 
+## Usage de l'IA
+
+Vous avez utilisé un outil d'IA pour préparer une issue, une pull request ou une analyse (audit, rapport, résultat de scan) ? Indiquez dans la description :
+
+- l'outil et le modèle, avec sa version, par exemple « Claude Code, Claude Opus 5.6 » ou « Ollama, qwen3-coder 30B » ;
+- son rôle : recherche, rédaction, code, traduction ou analyse ;
+- ce que vous avez relu ou testé vous-même.
+
+Sans IA, écrivez « aucune ». Vous restez responsable du contenu que vous proposez. Citez l'outil dans la description, sans l'ajouter comme auteur ou coauteur des commits.
+
 ## Modifier le guide
 
 Les pages vivent dans `docs/guide/fr/` et `docs/guide/en/`, avec le même `ref` dans les

@@ -31,3 +31,11 @@
      Avant : ..  / 18      Après : ..  / 18
      Une règle qui n'améliore aucun score mérite d'être discutée : chaque ligne
      ajoutée coûte du contexte à toutes les sessions. -->
+
+## Usage de l'IA
+
+<!-- Outil et modèle avec sa version, rôle, ce que vous avez relu ou testé. Sans IA, écrivez « aucune ». -->
+
+- Outil et modèle :
+- Rôle :
+- Relu ou testé par vous :
